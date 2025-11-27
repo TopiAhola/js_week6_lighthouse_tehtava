@@ -6,10 +6,13 @@
 		<meta charset="UTF-8" />
 
 		<title>Test Pizzeria</title>
-		<!-- EI meta descriptionia, EI meta viewportia (huono SEO & mobiilikäyttö) -->
         <meta name="viewport" content="width=device-width" />
         <meta lang="en"/>
         <meta name="description" content="Test Pizzeria page for testing lighthouse features." />
+
+        <!-- Ladataan ulkoinen kirjasto https://code.jquery.com/jquery-3.7.1.min.js -->
+        <script src="jQuery.js" defer></script>
+        <script src="index.js" defer></script>
 
 		<style>
 			body {
@@ -72,25 +75,45 @@
 				flex-wrap: wrap;
 			}
 
-			/* Tehdään spanista visuaalisesti linkin näköinen, mutta se ei ole oikea linkki */
-			nav a,
+
+			nav a {
+                text-decoration: none;
+                color: #ffffff;
+                font-size: 0.9rem;
+                padding: 6px 10px;
+                border-radius: 999px;
+                border: 1px solid rgba(255, 255, 255, 1);
+                background-color: rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+            }
+
+            nav a:hover {
+                background-color: rgba(0, 0, 0, 0.5);
+            }
+
+            nav a:focus {
+                background-color: rgba(0, 0, 0, 1);
+            }
+
 			nav .fake-link {
 				text-decoration: none;
-				color: #fff;
+				color: #ffffff;
 				font-size: 0.9rem;
 				padding: 6px 10px;
 				border-radius: 999px;
-				border: 1px solid rgba(255, 255, 255, 0.5);
-				background-color: rgba(0, 0, 0, 0.1);
+				border: 1px solid rgba(255, 255, 255, 1);
+				background-color:  rgba(36, 113, 53, 1);
 				cursor: pointer;
 			}
 
-			nav a:hover,
 			nav .fake-link:hover {
-				background-color: rgba(0, 0, 0, 0.25);
+				background-color: rgb(38, 131, 58, 1);
 			}
 
-			/* HUOM: .fake-linkille ei ole :focus-tyyliä, eikä se saa tab-fokusta ollenkaan */
+            nav .fake-link:focus {
+                border-color: black;
+                background-color: rgb(38, 131, 58, 1);
+            }
 
 			main {
 				max-width: 1100px;
@@ -112,7 +135,7 @@
 			.hero {
                 width: 750px;
                 height: 750px;
-				margin: 16px 0 16px;
+				margin: 16px;
 				border-radius: 16px;
 				overflow: hidden;
 				box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
@@ -120,10 +143,10 @@
 
 			.hero img {
 				display: block;
-				max-height: 50vh;
+				max-height: 750px;
 				width: 100%;
 				object-fit: cover;
-				/*  iso kuva hidastaa */
+
 			}
 
 			.home-text {
@@ -144,7 +167,7 @@
 				line-height: 1.6;
 			}
 
-			/* Tarkoituksella aika pieni fontti ja huono kontrasti (Accessibility FAIL) */
+
 			.low-contrast {
 				color: black;
 				background-color: #ffffff;
@@ -161,6 +184,8 @@
 				padding: 14px 16px;
 				border: 1px solid #f1d9a2;
 				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+                margin: 30px;
 			}
 
 			.promo-sidebar h2 {
@@ -197,7 +222,6 @@
 			}
 
 			.about-bad-heading h3 {
-				/* hypätään h3:een ilman loogista rakennetta */
 				color: #b91515;
 			}
 
@@ -222,7 +246,8 @@
 				border-radius: 10px;
 				max-width: 100%;
 				display: block;
-				/* width/height puuttuu tarkoituksella yhdestä kuvasta */
+				width: 320px;
+
 			}
 
 			.menu-item h3 {
@@ -265,7 +290,7 @@
 				margin-bottom: 10px;
 			}
 
-			/* Lomakkeessa EI käytetä labeleita (Accessibility FAIL) */
+
 			input,
 			textarea {
 				width: 100%;
@@ -309,38 +334,10 @@
 				opacity: 0.8;
 			}
 		</style>
-
-		<!-- Blokkaava skripti HEAD:issa (heikentää Performancea) -->
-		<script>
-			// Turha "raskas" laskenta vain demon vuoksi
-			/*const start = performance.now();
-			while (performance.now() - start < 2000) {
-				// blokkaa pääsäiettä ~2 sekuntia
-			}*/
-		</script>
-
-		<!-- Ladataan ulkoinen kirjasto ilman defer/async ja vielä http (mixed/best practices ongelma) -->
-		<script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-
-		<!-- Pieni funktio spanin onclickiä varten -->
-		<script>
-			function openFinnish() {
-				// Tässä voisi esimerkiksi avata englanninkielisen version.
-				// Nyt vain alert opetusesimerkkiä varten.
-				alert('Tästä avaisimme suomekieliset sivustot');
-			}
-            function openEnglish() {
-                // Tässä voisi esimerkiksi avata englanninkielisen version.
-                // Nyt vain alert opetusesimerkkiä varten.
-                alert('Tästä avaisimme suomekieliset sivustot');
-            }
-		</script>
 	</head>
 
 	<body>
-
     <div id="SUPERBANNER">
-
     </div>
 		<header>
 			<div class="header-inner">
@@ -356,18 +353,22 @@
              + span "linkki", jota ei voi tabata eikä ruudunlukija tunnista linkiksi -->
 				<nav>
 					<a href="#home">Home</a>
-					<a href="#about">Click here</a>
-					<a href="#menu">More info</a>
+					<a href="#about">About</a>
+					<a href="#menu">Menu</a>
 					<a href="#contact">Contact</a>
 					<span class="fake-link" onclick="openEnglish()" tabindex="0" role="link">In English</span>
 				</nav>
 			</div>
 		</header>
 
-		<main>
+    <!--https://www.tasteofhome.com/wp-content/uploads/2023/11/Pizza-Hut-The-Big-New-Yorker-Pizza-Taste-Test.-Allison-Robicelli-Resize-Recolor-Crop-DH-TOH-SOCIAL.jpg?fit=250%2C250-->
+    <!--https://www.tasteofhome.com/wp-content/uploads/2023/11/Pizza-Hut-The-Big-New-Yorker-Pizza-Taste-Test.-Allison-Robicelli-Resize-Recolor-Crop-DH-TOH-SOCIAL.jpg?fit=500%2C500-->
+    <!--https://www.tasteofhome.com/wp-content/uploads/2023/11/Pizza-Hut-The-Big-New-Yorker-Pizza-Taste-Test.-Allison-Robicelli-Resize-Recolor-Crop-DH-TOH-SOCIAL.jpg?fit=750%2C750-->
+
+    <main>
 			<div class="layout">
 				<div>
-					<!-- Useampi h1-sisällössä, sekava heading-rakenne -->
+
 					<section id="home">
 						<div class="hero">
 							<!-- Ei alt-tekstiä (saavutettavuus) ja iso kuva -->
@@ -375,7 +376,6 @@
 								src="https://www.tasteofhome.com/wp-content/uploads/2023/11/Pizza-Hut-The-Big-New-Yorker-Pizza-Taste-Test.-Allison-Robicelli-Resize-Recolor-Crop-DH-TOH-SOCIAL.jpg?fit=750%2C750"
 							    alt="iso kuva"
                                 fetchpriority="high"
-
                             />
 						</div>
 
@@ -458,19 +458,16 @@
 				<div class="menu-grid">
 					<article class="menu-item">
 						<h3>Margherita Classica</h3>
-						<!-- Alt-teksti puuttuu -->
-						<img src="https://placehold.co/400x250" alt="Margherita Classica" />
+						<img src="https://placehold.co/400x250" alt="Margherita Classica pizza" />
 						<p>San Marzano tomato sauce, fresh mozzarella and basil leaves baked in a hot oven.</p>
 						<span class="price">9,90 €</span>
-						<!-- Inline onclick ja epäselvä nappulateksti -->
 						<button id="margheritaButton" >Add to cart</button>
 						<small>Classic choice – also classic accessibility issue.</small>
 					</article>
 
 					<article class="menu-item">
 						<h3>Diavola Hot</h3>
-						<!-- Tässä alt, mutta ei kovin kuvaava -->
-						<img src="https://placehold.co/400x250" alt="Diavola Hot" />
+						<img src="https://placehold.co/400x250" alt="Diavola Hot pizza" />
 						<p>
 							Spicy salami, fresh chili and extra cheese for those who like their console logs hot.
 						</p>
@@ -481,7 +478,7 @@
 
 					<article class="menu-item">
 						<h3>Developer&apos;s Special</h3>
-						<img src="https://placehold.co/400x250" alt="Developer&apos;s Special" />
+						<img src="https://placehold.co/400x250" alt="Developer&apos;s Special pizza" />
 						<p>
 							Experimental weekly pizza based on whatever the chef refactors at 2 AM. May contain
 							traces of pineapple.
@@ -491,14 +488,6 @@
 						<small>You could also move these alerts to JavaScript the &quot;React way&quot;.</small>
 					</article>
 				</div>
-
-
-                <script>
-                    document.querySelector('#margheritaButton').addEventListener('click', (event) => {alert('Added Margherita to cart')} );
-                    document.querySelector('#diavolaButton').addEventListener('click', (event) => {alert('Added Diavola to cart')});
-                    document.querySelector('#specialButton').addEventListener('click', (event) => {alert("Added Developer's Special to cart")});
-                </script>
-
 			</section>
 
 			<section id="contact" class="section-card">
@@ -508,7 +497,7 @@
 					see how it affects the Accessibility section in Lighthouse.
 				</p>
 
-				<!-- Puuttuvat label-elementit, pelkät placeholderit -->
+
 				<form>
 					<div>
                         <label for="name">Name</label>
@@ -534,30 +523,6 @@
 				report.
 			</small>
 		</footer>
-		<!-- CLS-DEMO: Tahallinen myöhässä ilmestyvä banneri, joka siirtää koko sivua alas -->
-		<script defer >
-			// Tämä skripti lisää uuden "promo-bannerin" sivun yläreunaan vasta pienen viiveen jälkeen.
-			// Se työntää koko muun sisällön alaspäin -> aiheuttaa selkeän CLS-muutoksen.
-					const bar = document.createElement('div');
-					bar.textContent =
-						'SUPERBANNER: Myöhässä ilmestyvä kampanja - tämä aiheuttaa tahallisen layout shiftin (CLS-demo).';
 
-					Object.assign(bar.style, {
-						position: 'relative',
-						width: '100%',
-						padding: '30px 16px',
-						background: '#ffeb3b',
-						color: '#222',
-						fontWeight: 'bold',
-						textAlign: 'center',
-						boxSizing: 'border-box',
-						zIndex: '10',
-					});
-
-					// Lisätään banneri body:n ensimmäiseksi lapseksi, eli headerin yläpuolelle
-					document.body.querySelector('#SUPERBANNER').appendChild(bar);
-
-
-		</script>
 	</body>
 </html>
